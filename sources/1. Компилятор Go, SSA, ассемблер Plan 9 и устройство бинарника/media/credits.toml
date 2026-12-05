@@ -1,0 +1,39 @@
+["cover-module-01-compiler-ssa-abi.svg"]
+# MOD 01: обложка раздела
+caption = "Инженерная карта Модуля 1: от исходного текста Go к SSA, регистровому ABIInternal, секции .gopclntab и базовому TurboCache (project/step01/)"
+alt = "Инженерный чертёж Модуля 1: пайплайн компилятора Go, ABIInternal, open-coded defer, структура ELF и точка отсчёта TurboCache"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["compiler-pipeline-ir-ssa.svg"]
+# ПАЙПЛАЙН КОМПИЛЯТОРА GO (SYNTAX → TYPES2 → IR → SSA → OBJ)
+caption = "Фазы компилятора Go: лексика и AST, проверка типов types2, единое представление ir.Nodes, проходы SSA и ассемблер Plan 9"
+alt = "Схема этапов компиляции Go от исходного кода до объектного файла через ir.Nodes и SSA"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["abi-internal-registers-amd64.svg"]
+# РЕГИСТРОВЫЙ ВЫЗОВ ABIINTERNAL (AMD64, GO 1.17+)
+caption = "Распределение регистров ABIInternal на x86-64: передача аргументов без стека, зарезервированные RDX и R14 и адаптер ABIWrapper"
+alt = "Карта регистров ABIInternal в Go на архитектуре amd64 с исключением RDX и закреплением R14 за g"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["open-coded-defer-stack.svg"]
+# ЭВОЛЮЦИЯ DEFER: ОТ КУЧИ К OPEN-CODED DEFER
+caption = "Механика open-coded defer в Go: битовая маска deferBits на стеке и ограничения 8 defer / 15 произведений с return"
+alt = "Сравнение стекового _defer в цикле и быстрого open-coded defer через битовую маску на стеке"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["elf-gopclntab-dwarf5-layout.svg"]
+# СТРУКТУРА БИНАРНИКА GO: .GOPCLNTAB И DWARF 5
+caption = "Секции ELF-бинарника Go: код .text, таблица .gopclntab (не удаляется -s -w) и отладочные секции DWARF 5"
+alt = "Схема секций ELF-бинарника Go с разделением на обязательный .gopclntab и удаляемые .symtab и DWARF 5"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true

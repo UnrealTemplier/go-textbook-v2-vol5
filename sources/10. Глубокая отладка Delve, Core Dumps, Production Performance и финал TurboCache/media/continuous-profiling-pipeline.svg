@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+  <rect width="1040" height="440" class="bg"/>
+  <rect x="16" y="16" width="1008" height="408" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="408" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">CONTINUOUS PROFILING В ПРОДАКШЕНЕ (&lt; 1% ОВЕРХЕДА)</text>
+  <text x="38" y="63" class="sub">Непрерывный сбор CPU/Heap профилей по релизам и расследование постмортемов без воспроизведения бага</text>
+
+  <rect x="38" y="110" width="290" height="190" rx="6" class="box-accent"/>
+  <text x="183" y="140" text-anchor="middle" class="mono-blue">1. Продакшен-поды Go</text>
+  <rect x="60" y="162" width="246" height="58" class="box"/>
+  <text x="183" y="186" text-anchor="middle" class="mono-bold">/debug/pprof (10 с раз в 60 с)</text>
+  <text x="183" y="206" text-anchor="middle" class="label">CPU (100 Гц) · allocs · goroutine</text>
+  <rect x="60" y="230" width="246" height="52" class="box-dark"/>
+  <text x="183" y="261" text-anchor="middle" class="mono-sm">Оверхед &lt; 0.5–1% CPU</text>
+  <line x1="328" y1="205" x2="376" y2="205" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="380" y="110" width="290" height="190" rx="6" class="box"/>
+  <text x="525" y="140" text-anchor="middle" class="mono-bold">2. Хранилище (Pyroscope / Parca)</text>
+  <text x="525" y="176" text-anchor="middle" class="mono-sm">Индексация по меткам:</text>
+  <text x="525" y="200" text-anchor="middle" class="label">service, pod, git_sha, version</text>
+  <text x="525" y="232" text-anchor="middle" class="mono-blue">Склейка с DWARF / символами</text>
+  <text x="525" y="256" text-anchor="middle" class="label">Стектрейсы + исходные строки</text>
+  <line x1="670" y1="205" x2="718" y2="205" class="line-orange" marker-end="url(#arrowOrange)"/>
+
+  <rect x="722" y="110" width="282" height="190" rx="6" class="box-warm"/>
+  <text x="863" y="140" text-anchor="middle" class="mono-orange">3. Diff и Постмортем</text>
+  <text x="863" y="176" text-anchor="middle" class="mono-bold">v1.4.2 vs v1.4.3</text>
+  <text x="863" y="204" text-anchor="middle" class="label">+35% alloc_space в парсере</text>
+  <text x="863" y="232" text-anchor="middle" class="label">Поиск регрессии по PR</text>
+  <text x="863" y="260" text-anchor="middle" class="mono-sm">Триггер на откат Canary</text>
+
+  <rect x="38" y="320" width="966" height="98" rx="6" class="box-dark"/>
+  <text x="521" y="352" text-anchor="middle" class="mono-bold">СИНЕРГИЯ С FLIGHTRECORDER</text>
+  <text x="521" y="382" text-anchor="middle" class="sub">Continuous Profiling даёт макрокартину по часам и релизам, а FlightRecorder сохраняет микроскопический таймлайн конкретной миллисекунды сбоя.</text>
+
+</svg>

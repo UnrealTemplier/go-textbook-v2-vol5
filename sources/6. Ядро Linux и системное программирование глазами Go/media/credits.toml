@@ -1,0 +1,39 @@
+["cover-module-06-linux-kernel-epoll-zerocopy.svg"]
+# MOD 06: обложка раздела
+caption = "Инженерная карта Модуля 6: системные вызовы и vDSO, мультиплексирование epoll в netpoller, честный Zero-Copy и настройка сокетов TurboCache (project/step06/)"
+alt = "Инженерный чертёж Модуля 6: syscalls и vDSO, epoll и netpoller, Page Cache, sendfile и splice, cgroups v2 и writev"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["linux-syscall-vdso-vs-int.svg"]
+# SYSCALL VS VDSO: ПЕРЕХОД В KERNEL SPACE ПРОТИВ USER SPACE
+caption = "Сравнение стоимости классического системного вызова через SYSCALL/SYSRET и быстрого чтения времени через отображаемую ядром страницу vDSO"
+alt = "Схема выполнения системного вызова в Ring 0 и обхода переключения контекста через vDSO в User Space"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["epoll-rbtree-netpoller.svg"]
+# EPOLL В ЯДРЕ LINUX И NETPOLLER В РАНТАЙМЕ GO
+caption = "Связка структур ядра (epoll RB-tree + rdllist в edge-triggered режиме) с парковкой и пробуждением горутин в Go netpoller"
+alt = "Схема работы epoll_ctl и epoll_wait с RB-деревом ядра и пробуждением горутин через netpollready"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["zero-copy-sendfile-splice-limits.svg"]
+# ЧЕСТНЫЙ ZERO-COPY: SENDFILE / SPLICE И МИФ HTTP-ПРОКСИ
+caption = "Сравнение настоящего Zero-Copy (sendfile из файла в сокет, splice между сокетами) и деградации в userspace при обёртках *http.body / *bufio.Reader"
+alt = "Схема работы sendfile и splice в ядре Linux и ограничений spliceFrom в пакете net Go"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["linux-cgroups-v2-gomaxprocs.svg"]
+# CGROUPS V2 И CONTAINER-AWARE GOMAXPROCS (GO 1.25–1.27)
+caption = "Взаимодействие cgroups v2 (cpu.max, memory.max) с рантаймом Go 1.27: обновление GOMAXPROCS и мягкий предел памяти GOMEMLIMIT"
+alt = "Схема чтения лимитов cgroups v2 cpu.max и memory.max рантаймом Go 1.25-1.27 для настройки GOMAXPROCS"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true

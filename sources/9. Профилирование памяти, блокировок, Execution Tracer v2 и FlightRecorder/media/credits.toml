@@ -1,0 +1,39 @@
+["cover-module-09-memory-trace-flightrecorder.svg"]
+# MOD 09: обложка раздела
+caption = "Инженерная карта Модуля 9: профилирование кучи и горутин (goroutineleak), границы block profile, Execution Tracer v2 и FlightRecorder (project/step08/)"
+alt = "Инженерный чертёж Модуля 9: pprof heap, профилировщик goroutineleak, block vs mutex, Execution Tracer v2 и FlightRecorder"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["pprof-allocs-step01-vs-final.svg"]
+# ПРОФИЛЬ ALLOC_SPACE: TURBOCACHE STEP01 VS FINAL
+caption = "Разбор реального профиля аллокаций TurboCache step01 (bytes.Clone, reflect.unsafe_New, slices.Grow, Server.Get) против 0 аллокаций в final"
+alt = "Сравнительная диаграмма аллокаций памяти TurboCache step01 (212.29 МБ за 2 с) и final (0 Б/оп)"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["goroutineleak-reachability-graph.svg"]
+# ПРОФИЛИРОВЩИК GOROUTINELEAK В GO 1.26–1.27
+caption = "Механика работы runtime/pprof.Lookup(\"goroutineleak\"): проверка достижимости каналов и мьютексов из активных горутин и корней GC"
+alt = "Граф достижимости сборщика мусора для выявления утекших горутин в профилировщике goroutineleak"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["block-mutex-trace-coverage.svg"]
+# ГРАНИЦЫ ВИДИМОСТИ: BLOCK VS MUTEX VS EXECUTION TRACER V2
+caption = "Матрица покрытия инструментов диагностики Go: blockprofile (chan/select/sema), mutexprofile (contention) и Execution Tracer v2 (всё, включая сеть и syscall)"
+alt = "Матрица сравнения событий, фиксируемых block profile, mutex profile и Execution Tracer v2"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["flight-recorder-ring-buffer.svg"]
+# RUNTIME/TRACE.FLIGHTRECORDER (GO 1.25–1.27)
+caption = "Схема работы FlightRecorder в TurboCache step08: непрерывная перезапись кольцевых поколений трассы и дамп WriteTo при превышении SlowThreshold"
+alt = "Схема кольцевого буфера runtime/trace.FlightRecorder с триггером сброса при превышении порога latency"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true

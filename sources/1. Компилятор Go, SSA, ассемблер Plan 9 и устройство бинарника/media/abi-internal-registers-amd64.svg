@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+  <rect width="1040" height="440" class="bg"/>
+  <rect x="16" y="16" width="1008" height="408" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="408" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">РЕГИСТРОВЫЙ ВЫЗОВ ABIINTERNAL (AMD64, GO 1.17+)</text>
+  <text x="38" y="63" class="sub">9 целочисленных регистров без RDX (closure context), 15 float-регистров и выделенный R14 под текущую горутину g</text>
+
+  <rect x="38" y="100" width="600" height="205" rx="6" class="box-accent"/>
+  <text x="338" y="128" text-anchor="middle" class="mono-blue">9 ЦЕЛОЧИСЛЕННЫХ АРГУМЕНТОВ / ВОЗВРАТОВ</text>
+  <rect x="58" y="148" width="84" height="52" class="box"/><text x="100" y="179" text-anchor="middle" class="mono-bold">1. RAX</text>
+  <rect x="152" y="148" width="84" height="52" class="box"/><text x="194" y="179" text-anchor="middle" class="mono-bold">2. RBX</text>
+  <rect x="246" y="148" width="84" height="52" class="box"/><text x="288" y="179" text-anchor="middle" class="mono-bold">3. RCX</text>
+  <rect x="340" y="148" width="84" height="52" class="box"/><text x="382" y="179" text-anchor="middle" class="mono-bold">4. RDI</text>
+  <rect x="434" y="148" width="84" height="52" class="box"/><text x="476" y="179" text-anchor="middle" class="mono-bold">5. RSI</text>
+  <rect x="528" y="148" width="84" height="52" class="box"/><text x="570" y="179" text-anchor="middle" class="mono-bold">6. R8</text>
+  <rect x="152" y="218" width="90" height="52" class="box"/><text x="197" y="249" text-anchor="middle" class="mono-bold">7. R9</text>
+  <rect x="256" y="218" width="90" height="52" class="box"/><text x="301" y="249" text-anchor="middle" class="mono-bold">8. R10</text>
+  <rect x="360" y="218" width="90" height="52" class="box"/><text x="405" y="249" text-anchor="middle" class="mono-bold">9. R11</text>
+
+  <rect x="660" y="100" width="344" height="205" rx="6" class="box-warm"/>
+  <text x="832" y="128" text-anchor="middle" class="mono-orange">СПЕЦИАЛЬНЫЕ РЕГИСТРЫ</text>
+  <rect x="682" y="148" width="300" height="62" class="box"/>
+  <text x="832" y="174" text-anchor="middle" class="mono-orange">RDX — ИСКЛЮЧЁН ИЗ ПУЛА</text>
+  <text x="832" y="196" text-anchor="middle" class="label">Указатель контекста замыкания (ctxt)</text>
+  <rect x="682" y="222" width="300" height="62" class="box"/>
+  <text x="832" y="248" text-anchor="middle" class="mono-blue">R14 (arm64: R28) = *runtime.g</text>
+  <text x="832" y="270" text-anchor="middle" class="label">Пролог: CMPQ SP, 16(R14) вместо TLS</text>
+
+  <rect x="38" y="325" width="966" height="92" rx="6" class="box-dark"/>
+  <text x="65" y="355" class="mono-bold">Add(a, b int) int под ABIInternal:</text>
+  <text x="360" y="355" class="mono-blue">ADDQ BX, AX ; RET (0 обращений к стеку)</text>
+  <text x="65" y="385" class="sub">Переход к стековому ABI0 (Plan 9 asm, cgo) и reflect.Value.Call идёт через сгенерированный адаптер ABIWrapper; X0–X14 — 15 float-регистров.</text>
+
+</svg>

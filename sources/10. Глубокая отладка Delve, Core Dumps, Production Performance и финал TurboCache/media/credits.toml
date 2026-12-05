@@ -1,0 +1,39 @@
+["cover-module-10-delve-prod-turbocache-final.svg"]
+# MOD 10: обложка раздела
+caption = "Инженерная карта Модуля 10: отладка Delve с DWARF 5, посмертный анализ Core Dumps, расследование latency и итоговый разгон TurboCache в ~17.6x (final/)"
+alt = "Инженерный чертёж Модуля 10: отладчик Delve и DWARF 5, Core Dumps, дерево решений latency и итоговый проект TurboCache v1.0.0"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["delve-dwarf5-core-workflow.svg"]
+# DELVE, DWARF 5 И ПОСМЕРТНЫЙ АНАЛИЗ CORE DUMPS
+caption = "Пайплайн раздельных debug-символов DWARF 5 (Go 1.25–1.27) и посмертного анализа Core Dump через GOTRACEBACK=crash и dlv core"
+alt = "Схема разделения бинарника с -s -w и отдельного файла .debug для расследования Core Dump в Delve"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["latency-rca-decision-tree.svg"]
+# ДЕРЕВО РАССЛЕДОВАНИЯ ДЕГРАДАЦИИ LATENCY (RCA)
+caption = "Пошаговый алгоритм диагностики роста задержек P99 в Go-сервисе с помощью pprof CPU/Mutex, runtime/metrics, FlightRecorder и perf"
+alt = "Дерево решений для диагностики корневой причины деградации latency в продакшене"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["continuous-profiling-pipeline.svg"]
+# CONTINUOUS PROFILING В ПРОДАКШЕНЕ (&lt; 1% ОВЕРХЕДА)
+caption = "Архитектура непрерывного профилирования продакшен-сервисов на Go: агентный сбор pprof, тегирование версиями Git и diff между релизами"
+alt = "Схема пайплайна Continuous Profiling от подов с pprof до хранилища профилей и сравнения релизов"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["turbocache-speedup-chart.svg"]
+# ИТОГОВЫЙ РАЗГОН TURBOCACHE: STEP 01 → FINAL (GO 1.27.1)
+caption = "Итоговое сравнение метрик производительности TurboCache step01 и final (задержка операции, аллокации памяти, False Sharing)"
+alt = "Диаграмма сравнения производительности TurboCache step01 и final: 7430 нс/оп против 421 нс/оп и снижение аллокаций до нуля"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true

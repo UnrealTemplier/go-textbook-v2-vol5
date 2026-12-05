@@ -1,0 +1,39 @@
+["cover-module-02-gmp-sync-synctest.svg"]
+# MOD 02: обложка раздела
+caption = "Инженерная карта Модуля 2: планировщик G-M-P, каналы hchan, модель памяти Go и детерминированное тестирование TTL через testing/synctest (project/step02/)"
+alt = "Инженерный чертёж Модуля 2: модель планировщика GMP, каналы hchan, мьютексы, детектор гонок TSan и шардированный TurboCache с synctest"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["gmp-lrq-grq-sysmon.svg"]
+# АРХИТЕКТУРА ПЛАНИРОВЩИКА GO: G, M (M.G0), P И SYSMON
+caption = "Схема планировщика GMP: локальные очереди P, потоки M со своими стеками g0, глобальная очередь GRQ и системный монитор sysmon"
+alt = "Схема взаимодействия G, M с g0, P с LRQ 256 и runnext, глобальной очереди и sysmon"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["goroutine-stack-growth-copystack.svg"]
+# ДИНАМИЧЕСКИЙ СТЕК ГОРУТИНЫ: ПРОЛОГ И COPYSTACK
+caption = "Рост стека горутины от 2 КБ: аппаратный пролог с R14, вызов runtime.morestack и перенос кадров через copystack"
+alt = "Схема пролога стека CMPQ SP, 16(R14) и расширения непрерывного стека горутины через copystack"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["hchan-sudog-ring-buffer.svg"]
+# КАНАЛ HCHAN: КОЛЬЦЕВОЙ БУФЕР, SUDOG И ПРЯМОЙ ОБМЕН
+caption = "Устройство runtime.hchan: кольцевой буфер, мьютекс канала, очереди ожидающих горутин sudog и прямая передача между стеками"
+alt = "Структура runtime.hchan с кольцевым буфером, очередями sendq и recvq и прямой пересылкой стек в стек"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["synctest-bubble-virtual-clock.svg"]
+# ДЕТЕРМИНИРОВАННЫЕ ТЕСТЫ: TESTING/SYNCTEST (GO 1.25–1.27)
+caption = "Работа testing/synctest: мгновенная перемотка виртуальных часов в пузыре после входа всех горутин в состояние durably blocked"
+alt = "Схема работы testing/synctest с изолированным пузырём горутин, виртуальным временем и состоянием durably blocked"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true

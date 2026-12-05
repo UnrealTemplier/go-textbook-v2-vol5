@@ -1,0 +1,39 @@
+["cover-module-08-benchmarking-pprof-pgo.svg"]
+# MOD 08: обложка раздела
+caption = "Инженерная карта Модуля 8: методология замеров без самообмана, for b.Loop(), статистика benchstat, CPU Flamegraph и PGO в TurboCache"
+alt = "Инженерный чертёж Модуля 8: бенчмаркинг b.Loop, защита от DCE, профилирование CPU SIGPROF, Flamegraph и PGO"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["tail-latency-percentiles-p99.svg"]
+# ПОЧЕМУ СРЕДНЕЕ ВРЁТ: ПЕРЦЕНТИЛИ P50 / P99 / P99.9
+caption = "Распределение задержек сервиса: маскировка хвоста P99/P99.9 средним арифметическим и связь с пропускной способностью"
+alt = "График правостороннего распределения задержек с отметками mean, P50, P95, P99 и P99.9"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["pprof-cpu-flamegraph-turbocache.svg"]
+# РЕАЛЬНЫЙ CPU FLAMEGRAPH: TURBOCACHE STEP01 VS FINAL (GO 1.27.1)
+caption = "Сопоставление реальных сэмплов CPU-профиля step01 (JSON + Mutex + mallocgcSmallNoScanSC*) и final (TCBP + memHashAES + mapaccess2_faststr)"
+alt = "Сравнительный Flamegraph CPU-профиля TurboCache step01 и final по реальным замерам Go 1.27.1"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["pgo-inlining-devirt-loop.svg"]
+# ИНЛАЙНИНГ (AST/IR BUDGET = 80) И PROFILE-GUIDED OPTIMIZATION
+caption = "Цикл PGO в Go: снятие CPU-профиля с продакшена в default.pgo, увеличение бюджета инлайнинга и спекулятивная девиртуализация"
+alt = "Схема работы PGO в компиляторе Go с циклом обратной связи через default.pgo"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["bench-dce-and-bloop-anatomy.svg"]
+# АНАТОМИЯ TESTING.B: FOR B.LOOP() И ЗАЩИТА ОТ DCE
+caption = "Сравнение устаревшего цикла b.N (и ошибки выноса результата за цикл) с каноническим циклом for b.Loop() в Go 1.24–1.27"
+alt = "Схема работы for b.Loop() и ловушки Dead Code Elimination при сохранении результата вне тела цикла"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true

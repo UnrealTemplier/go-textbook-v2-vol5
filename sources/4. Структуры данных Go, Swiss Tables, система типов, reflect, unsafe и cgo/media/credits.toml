@@ -1,0 +1,39 @@
+["cover-module-04-swiss-tables-types-unsafe.svg"]
+# MOD 04: обложка раздела
+caption = "Инженерная карта Модуля 4: внутренности слайсов и Swiss Tables, интерфейсы eface/iface, GCShape, правила unsafe и протокол TCBP (project/step04/)"
+alt = "Инженерный чертёж Модуля 4: группы по 8 слотов Swiss Tables, itab, GCShape, unsafe и бинарный фрейм TCBP"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["slice-header-growslice.svg"]
+# ЗАГОЛОВОК SLICE И РОСТ В GROWSLICE (GO 1.27)
+caption = "Устройство runtime.slice (ptr, len, cap) и формула роста ёмкости growslice с округлением до классов размеров аллокатора"
+alt = "Схема заголовка слайса из 24 байт и графика переключения коэффициента роста 2x в 1.25x на пороге 256"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["swiss-tables-8slot-control-word.svg"]
+# SWISS TABLES В GO 1.24–1.27 (INTERNAL/RUNTIME/MAPS)
+caption = "Архитектура Swiss Tables в стандартной мапе Go 1.27: 8-слотовая группа с управляющим словом ctrl (H2) и разделением таблицы в directory"
+alt = "Устройство группы Swiss Table из 8 слотов и 64-битного управляющего слова с 7-битными тегами H2"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["eface-iface-itab-gcshape.svg"]
+# ИНТЕРФЕЙСЫ EFACE / IFACE, ITAB.HASH И GCSHAPE
+caption = "Внутреннее представление eface и iface с таблицей itab и принцип группировки типов GCShape по размеру, выравниванию и pointer bitmap"
+alt = "Схема структур eface и iface с itab.hash и правило группировки GCShape с учётом битовой карты указателей"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["tcbp-binary-frame-layout.svg"]
+# БИНАРНЫЙ ПРОТОКОЛ TCBP (TURBOCACHE STEP 04)
+caption = "Формат кадра запроса и ответа TCBP: поля magic, op, keyLen, valLen, ttlSec и read-only unsafe.String для поиска в мапе"
+alt = "Раскладка бинарного кадра TCBP с 12-байтным заголовком запроса, 5-байтным ответом и контрактом unsafe.String"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true

@@ -1,0 +1,39 @@
+["cover-module-05-cpu-cache-memory-model.svg"]
+# MOD 05: обложка раздела
+caption = "Инженерная карта Модуля 5: суперскалярный конвейер, когерентность MESI без False Sharing, модель памяти CPU и кэш-выравнивание TurboCache (project/step05/)"
+alt = "Инженерный чертёж Модуля 5: кэш-линия 64 байта, MESI и False Sharing, TSO против ARM64, MMU/TLB и выравнивание шардов"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["cpu-ooo-pipeline-rob.svg"]
+# СУПЕРСКАЛЯРНЫЙ КОНВЕЙЕР CPU И OUT-OF-ORDER (OOO)
+caption = "Внутреннее устройство современного ядра x86-64/ARM64: фронтенд Fetch/Decode, окно ROB и исполнительные порты ALU/Load/Store"
+alt = "Схема суперскалярного ядра CPU с Register Renaming, окном Reorder Buffer и сбросом при ошибке ветвления"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["cache-line-mesi-false-sharing.svg"]
+# ПРОТОКОЛ MESI И FALSE SHARING НА 64-БАЙТНОЙ КЭШ-ЛИНИИ
+caption = "Механизм ложного разделения (False Sharing) в L1d кэше и устранение RFO-инвалидаций через 64-байтный padding в CounterPadded"
+alt = "Схема протокола когерентности кэшей MESI при False Sharing и изолированных счётчиках CounterPadded"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["struct-padding-fieldalignment.svg"]
+# ВЫРАВНИВАНИЕ ПОЛЕЙ СТРУКТУРЫ И FIELDALIGNMENT
+caption = "Сравнение раскладки полей в структуре Go с лишним padding (24 байта) и после перестановки по убыванию выравнивания (16 байт)"
+alt = "Диаграмма раскладки полей структуры в памяти: 24 байта с дырами padding против 16 байт после оптимизации"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["mmu-4level-pagetable-tlb.svg"]
+# АППАРАТНАЯ ТРАНСЛЯЦИЯ АДРЕСОВ: MMU, 4-УРОВНЕВЫЙ PAGE WALK И TLB
+caption = "Трансляция виртуального адреса в физический через быстрый кэш TLB и медленный 4-уровневый обход таблиц страниц (PML4 → PDPT → PD → PT)"
+alt = "Схема работы MMU: попадание в TLB за 1 такт против четырёхступенчатого обхода таблиц страниц при промахе"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true

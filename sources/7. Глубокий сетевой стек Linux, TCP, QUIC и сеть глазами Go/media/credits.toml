@@ -1,0 +1,39 @@
+["cover-module-07-netstack-tcp-quic-xdp.svg"]
+# MOD 07: обложка раздела
+caption = "Инженерная карта Модуля 7: путь сетевого пакета через NIC/DMA/NAPI в сокет, управление перегрузкой BBR, QUIC/HTTP/3 и конвейеризация TurboCache (project/step07/)"
+alt = "Инженерный чертёж Модуля 7: путь пакета через NAPI и sk_buff, очереди SYN и Accept, TCP BBR, QUIC и pipelining TCBP"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["linux-netstack-nic-napi-skbuff.svg"]
+# ПУТЬ СЕТЕВОГО ПАКЕТА В ЯДРЕ LINUX (RX PATH)
+caption = "Трасса входящего сетевого пакета в Linux: DMA-кольцо карты, NAPI polling в NET_RX_SOFTIRQ, структура sk_buff и очередь сокета"
+alt = "Схема прохождения входящего пакета от сетевой карты через DMA, NAPI, sk_buff и RSS в сокет приложения"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["tcp-syn-accept-queues.svg"]
+# ОЧЕРЕДИ TCP-РУКОПОЖАТИЯ: SYN QUEUE И ACCEPT QUEUE
+caption = "Две очереди ядра Linux при установке TCP-соединения: SYN Queue (SYN_RECV) и Accept Queue (ESTABLISHED до вызова Accept() в Go)"
+alt = "Схема SYN Queue и Accept Queue при TCP 3-way handshake и роль параметров somaxconn и tcp_max_syn_backlog"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["tcp-cubic-vs-bbr-vs-quic.svg"]
+# CONGESTION CONTROL: CUBIC VS BBR И УХОД ОТ HOL В QUIC
+caption = "Сравнение реакции на потери в TCP Cubic и модели BBR (BtlBw × RTprop), а также независимая доставка потоков в QUIC / HTTP/3"
+alt = "Графики окна перегрузки TCP Cubic и BBR и схема устранения Head-of-Line Blocking в QUIC"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["tcbp-pipelining-batch-flush.svg"]
+# PIPELINING В TURBOCACHE STEP 07: ПАКЕТНОЕ ЧТЕНИЕ И FLUSH
+caption = "Принцип работы ServePipelined в TurboCache step07: обработка всех доступных в буфере кадров перед единым сетевым Flush"
+alt = "Сравнение одиночных запросов-ответов и конвейерного батча из 16 операций TCBP с проверкой br.Buffered()"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true

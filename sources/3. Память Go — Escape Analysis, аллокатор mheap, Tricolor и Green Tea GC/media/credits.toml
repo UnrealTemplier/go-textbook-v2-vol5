@@ -1,0 +1,39 @@
+["cover-module-03-allocator-greentea-gc.svg"]
+# MOD 03: обложка раздела
+caption = "Инженерная карта Модуля 3: аллокатор mcache/mcentral/mheap, спан-ориентированный Green Tea GC (Go 1.26–1.27), weak.Pointer и Zero-GC буферы (project/step03/)"
+alt = "Инженерный чертёж Модуля 3: аллокатор памяти Go, Green Tea GC по 8-КБ спанам, GOMEMLIMIT и пулы без удержания в куче"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["go-allocator-mcache-mcentral-mheap.svg"]
+# ТРЁХУРОВНЕВЫЙ АЛЛОКАТОР GO: MCACHE, MCENTRAL И MHEAP
+caption = "Трёхуровневый аллокатор памяти Go: локальный mcache на каждом P (без блокировок), mcentral по классам и глобальный mheap"
+alt = "Архитектура аллокатора памяти Go: mcache на 136 спанов, mcentral и mheap с pageAlloc"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["tiny-allocator-alignup.svg"]
+# TINY ALLOCATOR (&lt;= 16 БАЙТ) И ВЫРАВНИВАНИЕ ALIGNUP
+caption = "Упаковка мелких noscan-объектов в 16-байтный Tiny Block с обязательным аппаратным выравниванием tinyoffset через alignUp"
+alt = "Схема 16-байтного блока Tiny Allocator с bool на смещении 0, padding на 1..3 и int32 на смещении 4..7"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["hybrid-write-barrier-tricolor.svg"]
+# CONCURRENT TRICOLOR GC И HYBRID WRITE BARRIER (GO 1.8+)
+caption = "Работа гибридного барьера записи при перезаписи указателя во время фазы mark: защита достижимых объектов без повторной остановки стеков"
+alt = "Схема работы Hybrid Write Barrier с буферизацией старого и нового указателей в wbBuf"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true
+
+["greentea-gc-span-queues.svg"]
+# GREEN TEA GC (GO 1.25 OPT-IN, GO 1.26–1.27 ПО УМОЛЧАНИЮ)
+caption = "Сравнение классического обхода графа объектов и спан-ориентированного Green Tea GC с битовыми картами marks и scans"
+alt = "Сравнение классической очереди объектов GC с FIFO-очередью 8-КБ спанов в Green Tea GC"
+author = "Серия go-textbook-v2 (собственная схема, стиль инженерного чертежа)"
+license = "own"
+invert_dark = true

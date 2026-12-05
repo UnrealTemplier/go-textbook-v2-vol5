@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440">
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#e2e8f0" stroke-width="0.7"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0369a1"/>
+    </marker>
+    <marker id="arrowOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <style>
+    .bg { fill: #fcfaf5; }
+    .frame { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.8; }
+    .box-accent { fill: #f0f9ff; stroke: #0369a1; stroke-width: 2; }
+    .box-warm { fill: #fff7ed; stroke: #c2410c; stroke-width: 2; }
+    .box-dark { fill: #f1f5f9; stroke: #334155; stroke-width: 1.8; }
+    .line { fill: none; stroke: #1e293b; stroke-width: 2; }
+    .line-blue { fill: none; stroke: #0369a1; stroke-width: 2.2; }
+    .line-orange { fill: none; stroke: #c2410c; stroke-width: 2.2; }
+    .line-dash { fill: none; stroke: #64748b; stroke-width: 1.6; stroke-dasharray: 6 4; }
+    .h1 { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 17px; font-weight: 700; fill: #0f172a; }
+    .sub { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12.5px; fill: #334155; }
+    .mono { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13px; fill: #0f172a; }
+    .mono-sm { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 11.5px; fill: #334155; }
+    .mono-bold { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0f172a; }
+    .mono-blue { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #0369a1; }
+    .mono-orange { font-family: "JetBrains Mono", "Fira Code", monospace; font-size: 13.5px; font-weight: 700; fill: #c2410c; }
+    .label { font-family: "Inter", "IBM Plex Sans", sans-serif; font-size: 12px; fill: #475569; }
+  </style>
+  <rect width="1040" height="440" class="bg"/>
+  <rect x="16" y="16" width="1008" height="408" fill="url(#grid)"/>
+  <rect x="16" y="16" width="1008" height="408" class="frame"/>
+  <rect x="16" y="16" width="1008" height="58" fill="#f8fafc" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="16" y="16" width="8" height="58" fill="#0369a1"/>
+  <text x="38" y="42" class="h1">ПУТЬ СЕТЕВОГО ПАКЕТА В ЯДРЕ LINUX (RX PATH)</text>
+  <text x="38" y="63" class="sub">От сетевой карты (NIC) и DMA Ring Buffer через NAPI, sk_buff и RSS к сокету Go</text>
+
+  <rect x="38" y="108" width="165" height="190" rx="6" class="box-dark"/>
+  <text x="120" y="140" text-anchor="middle" class="mono-bold">1. NIC + DMA</text>
+  <text x="120" y="172" text-anchor="middle" class="mono-sm">RX Ring Buffer</text>
+  <text x="120" y="196" text-anchor="middle" class="label">Прямая запись</text>
+  <text x="120" y="216" text-anchor="middle" class="label">в RAM без CPU</text>
+  <text x="120" y="252" text-anchor="middle" class="mono-orange">RSS хеш → IRQ</text>
+  <line x1="203" y1="203" x2="235" y2="203" class="line-orange" marker-end="url(#arrowOrange)"/>
+
+  <rect x="239" y="108" width="185" height="190" rx="6" class="box-warm"/>
+  <text x="331" y="140" text-anchor="middle" class="mono-orange">2. XDP / NAPI</text>
+  <text x="331" y="172" text-anchor="middle" class="mono-sm">Драйвер XDP hook</text>
+  <text x="331" y="196" text-anchor="middle" class="label">DROP / TX / PASS</text>
+  <text x="331" y="232" text-anchor="middle" class="mono-bold">NET_RX_SOFTIRQ</text>
+  <text x="331" y="254" text-anchor="middle" class="label">Пакетный poll budget</text>
+  <line x1="424" y1="203" x2="456" y2="203" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="460" y="108" width="235" height="190" rx="6" class="box-accent"/>
+  <text x="577" y="140" text-anchor="middle" class="mono-blue">3. sk_buff + IP/TCP</text>
+  <text x="577" y="172" text-anchor="middle" class="mono-sm">head / data / tail / end</text>
+  <text x="577" y="196" text-anchor="middle" class="label">L2 → nftables → IP → TCP</text>
+  <text x="577" y="226" text-anchor="middle" class="mono-sm">Сдвиг указателя data</text>
+  <text x="577" y="248" text-anchor="middle" class="label">(без копирования payload)</text>
+  <line x1="695" y1="203" x2="727" y2="203" class="line-blue" marker-end="url(#arrowBlue)"/>
+
+  <rect x="731" y="108" width="273" height="190" rx="6" class="box"/>
+  <text x="867" y="140" text-anchor="middle" class="mono-bold">4. struct sock → Go</text>
+  <text x="867" y="172" text-anchor="middle" class="mono-sm">sk_receive_queue</text>
+  <text x="867" y="196" text-anchor="middle" class="label">sk_data_ready() будит epoll</text>
+  <text x="867" y="228" text-anchor="middle" class="mono-blue">netpoll → goready(G)</text>
+  <text x="867" y="252" text-anchor="middle" class="label">read() копирует в user buf</text>
+
+  <rect x="38" y="320" width="966" height="98" rx="6" class="box-dark"/>
+  <text x="521" y="350" text-anchor="middle" class="mono-bold">ГДЕ ТЕРЯЮТСЯ ПАКЕТЫ ПОД НАГРУЗКОЙ</text>
+  <text x="521" y="378" text-anchor="middle" class="sub">Переполнение RX Ring (ethtool -S), перекос одного ядра без RSS, лимит net.core.netdev_max_backlog и переполнение rmem сокета.</text>
+
+</svg>

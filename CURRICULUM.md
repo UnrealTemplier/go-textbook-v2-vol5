@@ -73,14 +73,14 @@
 1. `1. Внутреннее устройство slice и growslice в Go 1.27` (`runtime.slice`, порог 256, округление до `SizeClasses`, фактический рост `make([]int, 0)`).
 2. `2. Строки в Go — .rodata, декодирование рун и утечки подстрок` (`stringStruct`, `strings.Clone`, оптимизация `string([]byte)` в `map` lookup и сравнении).
 3. `3. Классические map (hmap, bmap) и их ограничения` (порог инлайнинга 128 Б, `tooManyOverflowBuckets`, рандомизация обхода с Go 1.0).
-4. `4. Swiss Tables в Go 1.24–1.27 — устройство internal/runtime/maps и HashTrieMap` (группы по 8 слотов, 7-битные `H2`, SWAR/SIMD probe, `sync.Map` на HashTrieMap).
+4. `4. Swiss Tables в Go 1.24–1.27 — устройство internal_runtime_maps и HashTrieMap` (группы по 8 слотов, 7-битные `H2`, SWAR/SIMD probe, `sync.Map` на HashTrieMap).
 5. `5. Интерфейсы eface и iface — itab, хеш-отбраковка и Interface Boxing` (32-бит `itab.hash` для fast rejection, проверка `_type`, `staticuint64s`).
 6. `6. Дженерики под капотом — GCShape и словари типов` (точное определение `GCShape` с pointer bitmap, отличие `int64` и `*int`).
 7. `7. Пакет reflect под капотом — метаданные rtype, ABIWrapper и reflect.TypeAssert` (цена рефлексии, переход `ABIWrapper` при `Value.Call`, `reflect.TypeAssert[T]` в Go 1.25+).
 8. `8. Пакет unsafe и 6 правил безопасности указателей` (SSA-неделимость `uintptr`, правило только-чтения для `unsafe.Slice(unsafe.StringData(s), len(s))` и `SIGSEGV`).
-9. `9. Системные вызовы в рантайме — entersyscall, RawSyscall, x/sys и статус io_uring` (почему быстрые syscalls не открепляют `P`, почему файловый I/O идёт через пул потоков ОС).
+9. `9. Системные вызовы в рантайме — entersyscall, RawSyscall, x_sys и статус io_uring` (почему быстрые syscalls не открепляют `P`, почему файловый I/O идёт через пул потоков ОС).
 10. `10. CGO под капотом — смена стека на g0, стоимость перехода и правила указателей` (цена 50–100 нс, `runtime.Pinner`, потеря инлайнинга и скалируемости).
-11. `11. Системные новинки Go 1.25–1.27 — new(expr), errors.AsType, encoding_json_v2, simd_archsimd и runtime_secret` (обзор с компилируемыми примерами на `go1.27.1`).
+11. `11. Новинки Go 1.25–1.27 — new(expr), errors.AsType, json_v2 и simd` (обзор с компилируемыми примерами на `go1.27.1`).
 12. `12. Практика TurboCache step04 — бинарный протокол TCBP и zero-alloc парсинг` (фрейм TCBP, безопасный `unsafe.String` для lookup без удержания, тег `v0.4.0-step04`).
 
 ### Модуль 5. `5. Архитектура CPU, кэши и аппаратная модель памяти глазами Go` (13 уроков)
@@ -95,27 +95,27 @@
 9. `9. Выравнивание данных, Padding, Endianness и fieldalignment` (автоматическая проверка раскладки структур, экономия кэш-линий и памяти).
 10. `10. Виртуальная память в железе — MMU, многоуровневые Page Tables, TLB и Huge Pages` (стоимость TLB miss и плюсы/ловушки THP в Linux).
 11. `11. Многоядерность на кристалле — SMT, чиплеты, CCX, Mesh и NUMA` (межсокетная и межчиплетная латентность, привязка к узлам).
-12. `12. Локальность данных в Go — []Entry против []*Entry` (единственная историческая справка о Мартине Томпсоне и Джеки Стюарте про *Mechanical Sympathy*, AoS vs SoA).
+12. `12. Локальность данных в Go — слайсы значений против указателей` (единственная историческая справка о Мартине Томпсоне и Джеки Стюарте про *Mechanical Sympathy*, AoS vs SoA).
 13. `13. Практика TurboCache step05 — cache-line padding шардов и оптимизация раскладки` (выравнивание счётчиков и шардов по 64 Б, тег `v0.5.0-step05`).
 
 ### Модуль 6. `6. Ядро Linux и системное программирование глазами Go` (12 уроков)
 1. `1. Ядро Linux, user space против kernel space, syscalls и vDSO` (цена переключения контекста привилегий, почему `time.Now()` не ходит в syscall).
-2. `2. Процессы, потоки, clone, Copy-on-Write и планировщики CFS / EEVDF` (стоимость `fork`/`exec`, CPU Affinity, измерение Context Switch).
+2. `2. Процессы, потоки, clone, Copy-on-Write и планировщики CFS и EEVDF` (стоимость `fork`/`exec`, CPU Affinity, измерение Context Switch).
 3. `3. Виртуальная память процесса — brk, mmap, page faults и OOM Killer` (`oom_score_adj`, разбор сегментов `Text`/`Data`/`BSS`/`Heap`/`Stack`).
 4. `4. Файловые дескрипторы, pipes, Unix Domain Sockets и futex` (`ulimit -n`, разделяемая память, на чём держатся мьютексы на уровне ядра).
 5. `5. Сигналы Linux, gsignal в Go и безопасный перехват` (асинхронные сигналы, `SIGPIPE`, `SIGURG`, `os/signal.NotifyContext`).
 6. `6. Мультиплексирование I_O — select, poll, epoll, kqueue, IOCP и Go netpoller` (RB-дерево и ready list в `epoll`, edge-triggered режим в `runtime`).
 7. `7. Виртуальная файловая система VFS — inode, dentry и журналирование` (путь системного вызова `open`/`write`, `fsync` против потери данных).
 8. `8. Page Cache, Direct I_O и честный Zero-Copy — sendfile и splice` (когда ядро реально экономит копирования, а почему `io.Copy(w, resp.Body)` в HTTP-прокси НЕ вызывает `splice`).
-9. `9. Диски, NVMe-очереди и подсистема ввода-вывода PCIe / DMA` (как данные попадают с контроллера в RAM без участия ALU).
+9. `9. Диски, NVMe-очереди и подсистема ввода-вывода PCIe и DMA` (как данные попадают с контроллера в RAM без участия ALU).
 10. `10. Изоляция в Linux — namespaces, cgroups v2, capabilities и seccomp` (как лимиты CPU/Memory контейнера влияют на Go 1.25–1.27).
 11. `11. Инструменты наблюдения ядра — strace, perf, vmstat, iostat и eBPF` (сбор `perf stat`, flamegraph ядра, обзор eBPF-проб).
 12. `12. Практика TurboCache step06 — сокетные опции Linux, net.Buffers и пулы bufio` (`TCP_NODELAY`, `SO_REUSEPORT`, `writev` через `net.Buffers`, тег `v0.6.0-step06`).
 
 ### Модуль 7. `7. Глубокий сетевой стек Linux, TCP, QUIC и сеть глазами Go` (10 уроков)
 1. `1. Путь сетевого пакета в Linux — NIC, DMA Ring, NAPI, sk_buff и RSS` (программные прерывания `NET_RX_SOFTIRQ`, XDP и очереди сетевой карты).
-2. `2. Канальный и сетевой уровни — Ethernet, ARP, IPv4/IPv6, BGP, NAT и VXLAN` (MTU/MSS, фрагментация, трансляция адресов в датацентрах).
-3. `3. TCP под капотом — автомат состояний, SYN/Accept Queue и Flow Control` (`ss -lnt`, `somaxconn`, `TCP_DEFER_ACCEPT`, скользящее окно и Window Scaling).
+2. `2. Канальный и сетевой уровни — Ethernet, ARP, IPv4 и IPv6, BGP, NAT и VXLAN` (MTU/MSS, фрагментация, трансляция адресов в датацентрах).
+3. `3. TCP под капотом — автомат состояний, SYN и Accept Queue, Flow Control` (`ss -lnt`, `somaxconn`, `TCP_DEFER_ACCEPT`, скользящее окно и Window Scaling).
 4. `4. Управление перегрузкой TCP — Reno, Cubic, BBR, Nagle и Delayed ACK` (почему `Nagle + Delayed ACK` даёт 40 мс провала, выбор BBR на потерях).
 5. `5. Патологии TCP-сервисов — TIME_WAIT, CLOSE_WAIT, Port Exhaustion и Slowloris` (исчерпание эфемерных портов, утечка сокетов, `SO_LINGER` и таймауты).
 6. `6. UDP, QUIC и HTTP_3 под капотом — уход от Head-of-Line Blocking` (мультиплексирование потоков, 0-RTT, миграция соединений).
@@ -138,7 +138,7 @@
 11. `11. Практика TurboCache — снимаем реальный CPU-профиль, применяем PGO и сверяем в benchstat` (работа в `~/go-textbook-v2-practice-vol5/m08/` и замер `step01` vs `step07`).
 
 ### Модуль 9. `9. Профилирование памяти, блокировок, Execution Tracer v2 и FlightRecorder` (11 уроков)
-1. `1. Профилирование памяти — alloc_space, inuse_space и миф про delta ?seconds=30` (разбор `pprof.go`: `?seconds=30` не вызывает `runtime.GC()`, зачем нужен `?gc=1`).
+1. `1. Профилирование памяти — alloc_space, inuse_space и миф про delta seconds=30` (разбор `pprof.go`: `?seconds=30` не вызывает `runtime.GC()`, зачем нужен `?gc=1`).
 2. `2. Поиск утечек памяти — удержанные ссылки, подстроки, таймеры и карты` (диагностика роста `inuse_objects` между снимками `benchstat` / `pprof -diff_base`).
 3. `3. Профилировщик утечек горутин goroutineleak в Go 1.26–1.27` (`runtime/pprof.Lookup("goroutineleak")`, граф достижимости каналов и мьютексов).
 4. `4. Профили блокировок и конкуренции — block profile против mutex profile` (что реально попадает в `blockevent()`: `chan`/`select`/`sema`, без `netpoller` и `syscall`).
@@ -158,6 +158,6 @@
 5. `5. Расследование деградации latency — дерево решений CPU vs GC vs Lock vs Kernel` (пошаговый алгоритм корневой причины по `pprof` + `trace` + `perf`).
 6. `6. Непрерывное профилирование (Continuous Profiling) и анализ постмортемов` (сбор профилей 24/7 с оверхедом <1%, привязка к релизам).
 7. `7. Capacity Planning и управление производительностью на уровне сервиса` (расчёт потолка RPS по профилю CPU/RAM, подбор `GOMAXPROCS` и `GOMEMLIMIT`).
-8. `8. Антипаттерны оптимизации — когда код становится быстрее в микробенчмарке и медленнее в проде` (преждевременный `unsafe`, раздутый `sync.Pool`, ложное кэширование).
-9. `9. Финал TurboCache (project/final/) — архитектура и подтверждённый разгон в 5–10×+` (сквозной разбор финального кода, таблица реальных замеров `step01 → final` на `go1.27.1`, ветка `main` и тег `v1.0.0`).
+8. `8. Антипаттерны оптимизации и ловушки микробенчмарков` (преждевременный `unsafe`, раздутый `sync.Pool`, ложное кэширование).
+9. `9. Финал TurboCache — архитектура и подтверждённый разгон` (сквозной разбор финального кода, таблица реальных замеров `step01 → final` на `go1.27.1`, ветка `main` и тег `v1.0.0`).
 10. `10. Итоги Тома 5 — инженерное мышление производительности и карта перехода к Томам 6–7` (цельный цикл «измерение → гипотеза → устройство рантайма/железа → проверка»).

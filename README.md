@@ -2,7 +2,7 @@
 
 > Компилятор Go, SSA и Plan 9 asm, ABIInternal, планировщик GMP и Container-Aware `GOMAXPROCS`, аллокатор `mheap` (`SizeSpecializedMalloc`), Tricolor и **Green Tea GC**, **Swiss Tables**, `weak.Pointer`/`AddCleanup`/`unique`, `testing/synctest`, архитектура CPU и кэшей, ядро Linux и `epoll`/Zero-Copy, сетевой стек (TCP/BBR/QUIC/kTLS/XDP), профилирование `for b.Loop()` / `pprof` / **Execution Tracer v2** / `FlightRecorder` / **`goroutineleak`** и отладка в Delve с DWARF 5.
 
-* **Версия:** `0.9.0`
+* **Версия:** `0.9.0` (контент, сквозной проект и иллюстрации собраны и проверены; впереди Фактчек v5 → `1.0.0`)
 * **Серия:** `go-textbook-v2` (Том 5 из 7)
 * **Входные требования:** Пройдены Тома 1–4 (уверенный промышленный Go, базы данных, промышленный бэкенд, распределённые системы).
 * **Целевая версия Go:** `Go 1.25–1.27` (`go 1.27` в `project/go.mod`)
@@ -53,7 +53,8 @@ python3 -m pip install -r requirements.txt
 python3 book/tools/check_style_vol5.py sources
 python3 book/tools/verify_go_snippets.py sources
 python3 -m engine.build --all --strict
-python3 -m engine.audit --strict --katex-runtime
+python3 -m engine.audit --strict --katex-runtime       # локально (нужен Firefox)
+python3 -m engine.audit --strict --no-mermaid-runtime  # базовый аудит (как в CI)
 ```
 
 Открыть локально: `xdg-open dist/index.html`.
